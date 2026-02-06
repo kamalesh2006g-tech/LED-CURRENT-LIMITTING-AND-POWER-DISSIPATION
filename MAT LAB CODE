@@ -1,0 +1,21 @@
+clc;
+clear;
+close all;
+V_supply = 12; % Supply voltage in Volts
+V_led = 2; % LED forward voltage in Volts
+% Resistor range (Ohms)
+R = 100:50:1000;
+I = (V_supply - V_led) ./ R; % Current in Amps
+P = I.^2 .* R; % Power in Watts
+figure;
+plot(R, I, 'LineWidth', 2);
+grid on;
+xlabel('Current Limiting Resistance (Ohms)');
+ylabel('LED Current (Amps)');
+title('LED Current vs Limiting Resistance');
+figure;
+plot(R, P, 'LineWidth', 2);
+grid on;
+xlabel('Current Limiting Resistance (Ohms)');
+ylabel('Power Dissipation (Watts)');
+title('Resistor Power Dissipation vs Resistance');
